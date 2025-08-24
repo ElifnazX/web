@@ -4,8 +4,8 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.WebServlet;
 import org.example.dao.KullaniciDAO;
-import org.example.model.Kullanici;
 import org.example.dao.SepetDAO;
+import org.example.model.Kullanici;
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
@@ -19,8 +19,8 @@ public class LoginServlet extends HttpServlet {
 
     @Override
     public void init() {
-        kullaniciDAO = new KullaniciDAO();
-        sepetDAO = new SepetDAO();
+        this.kullaniciDAO = new KullaniciDAO();
+        this.sepetDAO = new SepetDAO();
     }
 
     @Override
@@ -31,13 +31,16 @@ public class LoginServlet extends HttpServlet {
         String sifre = req.getParameter("sifre");
 
         try {
+            // Kullanıcıyı email'e göre getir
             Kullanici k = kullaniciDAO.kullaniciGetirByEmail(email);
 
+            // Kullanıcı bulundu ve şifre doğrulandıysa
             if (k != null && BCrypt.checkpw(sifre, k.getSifre())) {
-                // ✅ Giriş başarılı
+
                 HttpSession session = req.getSession();
                 session.setAttribute("kullaniciId", k.getKullaniciId());
                 session.setAttribute("kullaniciAd", k.getAd());
+                session.setAttribute("kullaniciEmail", k.getEmail());
 
                 // Kullanıcının sepetId'sini bul veya oluştur
                 Integer sepetId = sepetDAO.kullaniciSepetIdGetir(k.getKullaniciId());
@@ -46,9 +49,11 @@ public class LoginServlet extends HttpServlet {
                 }
                 session.setAttribute("sepetId", sepetId);
 
-                resp.sendRedirect("kitaplar"); // kitap listesi sayfasına yönlendir
+                // Başarılı giriş → kitaplar sayfasına yönlendir
+                resp.sendRedirect("kitaplar");
+
             } else {
-                // ❌ Hatalı giriş
+                // Hatalı giriş
                 req.setAttribute("hata", "Email veya şifre hatalı.");
                 req.getRequestDispatcher("login.jsp").forward(req, resp);
             }
@@ -67,4 +72,3 @@ public class LoginServlet extends HttpServlet {
         req.getRequestDispatcher("login.jsp").forward(req, resp);
     }
 }
-

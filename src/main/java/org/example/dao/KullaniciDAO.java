@@ -76,7 +76,29 @@ public class KullaniciDAO {
                 }
             }
         }
+
         return null;
     }
+    public Kullanici kullaniciGetirById(int id) throws SQLException {
+        String sql = "SELECT * FROM kullanici WHERE kullanici_id = ?";
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Kullanici k = new Kullanici();
+                    k.setKullaniciId(rs.getInt("kullanici_id"));
+                    k.setAd(rs.getString("ad"));
+                    k.setEmail(rs.getString("email"));
+                    k.setSifre(rs.getString("sifre"));
+                    k.setAdres(rs.getString("adres"));
+                    k.setTelefon(rs.getString("telefon"));
+                    return k;
+                }
+            }
+        }
+        return null;
+    }
+
 
 }
