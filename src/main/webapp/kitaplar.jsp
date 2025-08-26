@@ -47,8 +47,8 @@
     </div>
     <div>
         <% if (uid == null) { %>
-            <a href="register.jsp">Kayıt Ol</a>
-            <a href="login.jsp">Giriş Yap</a>
+            <a href="register.jsp">📝 Kayıt Ol</a>
+            <a href="login.jsp">🔑 Giriş Yap</a>
         <% } else { %>
             <a href="sepet"> 🛒 Sepetim</a>
             <a href="profil">👤 Profilim</a>
