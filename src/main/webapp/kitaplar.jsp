@@ -37,14 +37,21 @@
 <body>
 
 <div class="navbar">
-    <div><a href="kitaplar">Kitaplar</a></div>
+    <div>
+        <% if (uid == null) { %>
+                    <span>Hoşgeldiniz 👋 </span>
+                <% } else { %>
+                    <span>👋  Hoşgeldin, <%= sess.getAttribute("kullaniciAd") %> </span>
+                <% } %>
+                <a href="kitaplar">📚 Kitaplar</a>
+    </div>
     <div>
         <% if (uid == null) { %>
             <a href="register.jsp">Kayıt Ol</a>
             <a href="login.jsp">Giriş Yap</a>
         <% } else { %>
-            <a href="sepet">Sepetim</a>
-            <a href="profil">Profilim</a>
+            <a href="sepet"> 🛒 Sepetim</a>
+            <a href="profil">👤 Profilim</a>
         <% } %>
     </div>
 </div>
@@ -79,7 +86,7 @@
             <c:if test="${not empty sessionScope.kullaniciId}">
                 <form action="sepet-ekle" method="post">
                     <input type="hidden" name="kitapId" value="${k.kitapId}" />
-                    <button type="submit" class="btn-sepet">Sepete Ekle</button>
+                    <button type="submit" class="btn-sepet"> Sepete Ekle</button>
                 </form>
             </c:if>
 

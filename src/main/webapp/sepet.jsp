@@ -1,8 +1,14 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ page import="jakarta.servlet.http.HttpSession" %>
+<%
+    HttpSession sess = request.getSession(false);
+    Integer uid = (sess == null) ? null : (Integer) sess.getAttribute("kullaniciId");
+%>
 <html>
 <head>
     <title>Sepetim</title>
+    <meta charset="UTF-8">
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -10,6 +16,23 @@
             margin: 0;
             padding: 0;
         }
+
+        .navbar {
+                    background: #2d3436;
+                    color: white;
+                    padding: 15px 20px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                .navbar a, .navbar span {
+                    color: white;
+                    text-decoration: none;
+                    margin-left: 15px;
+                    font-weight: bold;
+                }
+                .navbar a:hover { text-decoration: underline; }
+
 
         .container {
             width: 85%;
@@ -100,8 +123,30 @@
     </style>
 </head>
 <body>
+<!-- NAVBAR -->
+<div class="navbar">
+    <div>
+        <% if (uid == null) { %>
+            <span>👋 Hoşgeldiniz</span>
+        <% } else { %>
+            <span>👋 Hoşgeldin, <%= sess.getAttribute("kullaniciAd") %></span>
+        <% } %>
+        <a href="kitaplar">📚 Kitaplar</a>
+        <a href="javascript:history.back()" class="btn btn-back">⬅️ Geri</a>
+    </div>
+    <div>
+        <% if (uid == null) { %>
+            <a href="register.jsp">📝 Kayıt Ol</a>
+            <a href="login.jsp">🔑 Giriş Yap</a>
+        <% } else { %>
+            <a href="sepet">🛒 Sepetim</a>
+            <a href="profil">👤 Profilim</a>
+        <% } %>
+    </div>
+</div>
+
 <div class="container">
-    <h1>Sepetim</h1>
+    <h1>🛒 Sepetim</h1>
 
     <c:if test="${empty urunler}">
         <div class="empty">Sepetiniz boş.</div>
