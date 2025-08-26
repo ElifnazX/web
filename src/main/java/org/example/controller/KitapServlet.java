@@ -23,7 +23,7 @@ public class KitapServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String keyword = request.getParameter("q");
+        String keyword = request.getParameter("keyword");
         String kategori = request.getParameter("kategori");
 
         try {
@@ -39,9 +39,14 @@ public class KitapServlet extends HttpServlet {
 
             request.setAttribute("kitaplar", kitaplar);
             request.setAttribute("kategoriler", kategoriler);
+
+            // Seçilen değerleri JSP'de geri göstermek için
+            request.setAttribute("selectedKeyword", keyword);
+            request.setAttribute("selectedKategori", kategori);
+
             request.getRequestDispatcher("kitaplar.jsp").forward(request, response);
         } catch (SQLException e) {
-            throw new ServletException(e);
+            throw new ServletException("Kitap listesi alınamadı",e);
         }
     }
 }

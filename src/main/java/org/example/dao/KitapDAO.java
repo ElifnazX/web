@@ -90,7 +90,7 @@ public class KitapDAO {
 
     // Kitap listeleme metodu
     public List<Kitap> kitaplariGetir() throws SQLException {
-        List<Kitap> kitaplar = new ArrayList<>();
+
         String query = """
                 SELECT k.kitap_id, k.kitap_adi, k.fiyat, y.ad AS yazar_ad, kat.kategori_ad, k.resim_url
                 FROM kitap k
@@ -98,6 +98,7 @@ public class KitapDAO {
                 JOIN kategori kat ON k.kategori_id = kat.kategori_id
                 """;
 
+        List<Kitap> kitaplar = new ArrayList<>();
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query);
              ResultSet rs = stmt.executeQuery()) {
@@ -115,50 +116,46 @@ public class KitapDAO {
         }
         return kitaplar;
     }
+    // Arama
     public List<Kitap> kitapAra(String keyword, String kategori) throws SQLException {
-        List<Kitap> kitaplar = new ArrayList<>();
         StringBuilder sql = new StringBuilder("""
-        SELECT k.kitap_id, k.kitap_adi, k.fiyat, y.ad AS yazar_ad, kat.kategori_ad, k.resim_url
-        FROM kitap k
-        JOIN yazar y ON k.yazar_id = y.yazar_id
-        JOIN kategori kat ON k.kategori_id = kat.kategori_id
-        WHERE 1=1
-    """);
+            SELECT k.kitap_id, k.kitap_adi, k.fiyat, y.ad AS yazar_ad, 
+                   kat.kategori_ad, k.resim_url
+            FROM kitap k
+            JOIN yazar y ON k.yazar_id = y.yazar_id
+            JOIN kategori kat ON k.kategori_id = kat.kategori_id
+            WHERE 1=1
+        """);
 
-        if (keyword != null && !keyword.isEmpty()) {
+        List<Object> params = new ArrayList<>();
+
+        if (keyword != null && !keyword.isBlank()) {
             sql.append(" AND (k.kitap_adi LIKE ? OR y.ad LIKE ?)");
+            String like = "%" + keyword + "%";
+            params.add(like);
+            params.add(like);
         }
-        if (kategori != null && !kategori.isEmpty()) {
+        if (kategori != null && !kategori.isBlank()) {
             sql.append(" AND kat.kategori_ad = ?");
+            params.add(kategori);
         }
 
+        List<Kitap> kitaplar = new ArrayList<>();
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
 
-            int index = 1;
-            if (keyword != null && !keyword.isEmpty()) {
-                String search = "%" + keyword + "%";
-                stmt.setString(index++, search);
-                stmt.setString(index++, search);
-            }
-            if (kategori != null && !kategori.isEmpty()) {
-                stmt.setString(index++, kategori);
+            for (int i = 0; i < params.size(); i++) {
+                stmt.setObject(i + 1, params.get(i));
             }
 
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                kitaplar.add(new Kitap(
-                        rs.getInt("kitap_id"),
-                        rs.getString("kitap_adi"),
-                        rs.getDouble("fiyat"),
-                        rs.getString("yazar_ad"),
-                        rs.getString("kategori_ad"),
-                        rs.getString("resim_url")
-                ));
+                kitaplar.add(mapRowToKitap(rs));
             }
         }
         return kitaplar;
     }
+
 
     public List<String> kategorileriGetir() throws SQLException {
         List<String> kategoriler = new ArrayList<>();
@@ -172,5 +169,16 @@ public class KitapDAO {
             }
         }
         return kategoriler;
+    }
+    // Tekrarlanan kodu azaltmak için mapper
+    private Kitap mapRowToKitap(ResultSet rs) throws SQLException {
+        return new Kitap(
+                rs.getInt("kitap_id"),
+                rs.getString("kitap_adi"),
+                rs.getDouble("fiyat"),
+                rs.getString("yazar_ad"),
+                rs.getString("kategori_ad"),
+                rs.getString("resim_url")
+        );
     }
 }
