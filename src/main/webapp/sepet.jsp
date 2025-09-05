@@ -197,7 +197,7 @@
 
         <div class="actions">
             <a href="kitaplar" class="btn btn-continue">Alışverişe Devam Et</a>
-            <a href="odeme.jsp" class="btn btn-add">Satın Al</a>
+            <a href="payment.jsp" class="btn btn-add">Satın Al</a>
         </div>
     </c:if>
 </div>

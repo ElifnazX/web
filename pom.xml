@@ -48,8 +48,25 @@
         <dependency>
             <groupId>com.iyzipay</groupId>
             <artifactId>iyzipay-java</artifactId>
-            <version>2.0.86</version> <!-- Mevcut son sürümü kontrol ediniz -->
+            <version>2.0.82</version>
         </dependency>
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>2.3.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <version>2.3.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.sun.activation</groupId>
+            <artifactId>jakarta.activation</artifactId>
+            <version>1.2.2</version>
+        </dependency>
+
+
     </dependencies>
     <packaging>war</packaging>
 </project>
