@@ -3,13 +3,11 @@
 <%@ page import="java.util.List" %>
 <%@ page import="jakarta.servlet.http.HttpSession" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-
 <%
     HttpSession sess = request.getSession(false);
     Integer uid = (sess == null) ? null : (Integer) sess.getAttribute("kullaniciId"); // düzeltildi
     List<Kitap> kitaplar = (List<Kitap>) request.getAttribute("kitaplar");
 %>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -32,6 +30,8 @@
         .kitap-card b { color:#d63031; font-size:16px; }
         .btn-sepet { background:#00b894; color:white; padding:8px 12px; border:none; border-radius:8px; cursor:pointer; margin-top:10px; transition:0.3s; }
         .btn-sepet:hover { background:#55efc4; }
+        .toast {visibility: hidden; min-width: 250px;margin-bottom: 20px; background-color: #2ecc71; color: #fff; text-align: center; border-radius: 8px;  padding: 14px;  position: fixed;  z-index: 9999; right: 20px; bottom: 20px;  font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.5s, bottom 0.5s;}
+        .toast.show {visibility: visible;  opacity: 1;  bottom: 40px; /* biraz yukarı kayar */}
     </style>
 </head>
 <body>
@@ -81,18 +81,55 @@
             <p>Yazar: ${k.yazarAd}</p>
             <p>Kategori: ${k.kategori}</p>
             <b>${k.fiyat} ₺</b>
-
             <!-- Sepete ekle butonu -->
             <c:if test="${not empty sessionScope.kullaniciId}">
                 <form action="sepet-ekle" method="post">
                     <input type="hidden" name="kitapId" value="${k.kitapId}" />
-                    <button type="submit" class="btn-sepet"> Sepete Ekle</button>
+                    <button type="button" class="btn-sepet" onclick="sepeteEkle(${k.kitapId})">Sepete Ekle</button>
+
                 </form>
             </c:if>
-
         </div>
     </c:forEach>
+    <script>
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast show";
+
+        setTimeout(() => {
+            toast.className = toast.className.replace("show", "");
+        }, 3000); // 3 saniye sonra kaybolur
+    }
+
+    function sepeteEkle(kitapId) {
+        fetch("sepet-ekle", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: "kitapId=" + kitapId
+        })
+        .then(response => response.text())
+        .then(data => {
+            showToast("Kitap sepete eklendi ✅");
+        })
+        .catch(error => {
+            showToast("Bir hata oluştu ❌");
+            console.error("Hata:", error);
+        });
+    }
+    </script>
 </div>
+<div id="toast">Kitap sepete eklendi ✅</div>
 
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+

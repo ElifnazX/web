@@ -62,7 +62,6 @@ public class KitapDAO {
     public void kitapEkle(String kitapAdi, double fiyat, String yazarAd, String kategoriAd, String resimUrl) throws SQLException {
         String insertKitapSQL = "INSERT INTO kitap (kitap_adi, fiyat, yazar_id, kategori_id, resim_url) VALUES (?, ?, ?, ?, ?)";
 
-
         try (Connection conn = DatabaseConfig.getConnection()) {
             conn.setAutoCommit(false); // Transaction başlat
 
@@ -77,7 +76,6 @@ public class KitapDAO {
                 pstmt.setString(5, resimUrl);
                 pstmt.executeUpdate();
             }
-
             conn.commit();
             System.out.println("Kitap eklendi: " + kitapAdi);
         } catch (SQLException e) {
@@ -85,9 +83,6 @@ public class KitapDAO {
             throw e;
         }
     }
-
-
-
     // Kitap listeleme metodu
     public List<Kitap> kitaplariGetir() throws SQLException {
 
@@ -155,7 +150,6 @@ public class KitapDAO {
         }
         return kitaplar;
     }
-
 
     public List<String> kategorileriGetir() throws SQLException {
         List<String> kategoriler = new ArrayList<>();

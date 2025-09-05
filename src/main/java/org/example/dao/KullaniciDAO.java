@@ -2,7 +2,6 @@ package org.example.dao;
 
 import org.example.model.Kullanici;
 import org.example.util.DatabaseConfig;
-
 import java.sql.*;
 
 public class KullaniciDAO {
@@ -29,7 +28,6 @@ public class KullaniciDAO {
             return null;
         }
 
-
     public boolean emailVarMi(String email) throws SQLException {
         String sql = "SELECT 1 FROM kullanici WHERE email = ?";
         try (Connection c = DatabaseConfig.getConnection();
@@ -40,7 +38,6 @@ public class KullaniciDAO {
             }
         }
     }
-
 
     public int kullaniciEkle(Kullanici k) throws SQLException {
         String sql = "INSERT INTO kullanici (ad, email, sifre, adres, telefon) VALUES (?, ?, ?, ?, ?)";
@@ -99,6 +96,4 @@ public class KullaniciDAO {
         }
         return null;
     }
-
-
 }

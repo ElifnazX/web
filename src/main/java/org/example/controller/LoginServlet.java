@@ -36,35 +36,29 @@ public class LoginServlet extends HttpServlet {
 
             // Kullanıcı bulundu ve şifre doğrulandıysa
             if (k != null && BCrypt.checkpw(sifre, k.getSifre())) {
-
                 HttpSession session = req.getSession();
                 session.setAttribute("kullaniciId", k.getKullaniciId());
                 session.setAttribute("kullaniciAd", k.getAd());
                 session.setAttribute("kullaniciEmail", k.getEmail());
-
                 // Kullanıcının sepetId'sini bul veya oluştur
                 Integer sepetId = sepetDAO.kullaniciSepetIdGetir(k.getKullaniciId());
                 if (sepetId == null) {
                     sepetId = sepetDAO.sepetOlustur(k.getKullaniciId());
                 }
                 session.setAttribute("sepetId", sepetId);
-
                 // Başarılı giriş → kitaplar sayfasına yönlendir
                 resp.sendRedirect("kitaplar");
-
             } else {
                 // Hatalı giriş
                 req.setAttribute("hata", "Email veya şifre hatalı.");
                 req.getRequestDispatcher("login.jsp").forward(req, resp);
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
             req.setAttribute("hata", "Veritabanı hatası.");
             req.getRequestDispatcher("login.jsp").forward(req, resp);
         }
     }
-
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {

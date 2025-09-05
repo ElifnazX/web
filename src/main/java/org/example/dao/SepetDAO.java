@@ -159,7 +159,6 @@ package org.example.dao;
 
 import org.example.model.SepetUrun;
 import org.example.util.DatabaseConfig;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -169,8 +168,7 @@ public class SepetDAO {
     private Connection getConnection() throws SQLException {
         return DatabaseConfig.getConnection();
     }
-
-    // ✅ Kullanıcı için sepet oluştur
+    //  Kullanıcı için sepet oluştur
     public int sepetOlustur(int kullaniciId) throws SQLException {
         String sql = "INSERT INTO sepet (kullanici_id) VALUES (?)";
         try (Connection conn = getConnection();
@@ -184,7 +182,7 @@ public class SepetDAO {
         return -1;
     }
 
-    // ✅ Kullanıcının sepet_id'sini getir (yoksa oluştur)
+    //  Kullanıcının sepet_id'sini getir (yoksa oluştur)
     public int kullaniciSepetIdGetir(int kullaniciId) throws SQLException {
         String sql = "SELECT sepet_id FROM sepet WHERE kullanici_id = ?";
         try (Connection conn = getConnection();
@@ -200,7 +198,7 @@ public class SepetDAO {
         }
     }
 
-    // ✅ Sepete kitap ekle (adet varsa +1, yoksa yeni satır ekle)
+    //  Sepete kitap ekle (adet varsa +1, yoksa yeni satır ekle)
     public void sepeteEkle(int sepetId, int kitapId) throws SQLException {
         String selectSql = "SELECT adet FROM sepet_urun WHERE sepet_id = ? AND kitap_id = ?";
         String insertSql = "INSERT INTO sepet_urun(sepet_id, kitap_id, adet) VALUES (?, ?, 1)";
@@ -228,7 +226,7 @@ public class SepetDAO {
         }
     }
 
-    // ✅ Sepetten kitap sil (tamamen kaldır)
+    //  Sepetten kitap sil (tamamen kaldır)
     public void sepettenKitapSil(int sepetId, int kitapId) throws SQLException {
         String sql = "DELETE FROM sepet_urun WHERE sepet_id = ? AND kitap_id = ?";
         try (Connection conn = getConnection();
@@ -239,7 +237,7 @@ public class SepetDAO {
         }
     }
 
-    // ✅ Sepeti tamamen boşalt
+    //  Sepeti tamamen boşalt
     public void sepetiBosalt(int sepetId) throws SQLException {
         String sql = "DELETE FROM sepet_urun WHERE sepet_id = ?";
         try (Connection conn = getConnection();
@@ -249,7 +247,7 @@ public class SepetDAO {
         }
     }
 
-    // ✅ Sepetteki ürünleri listele
+    //  Sepetteki ürünleri listele
     public List<SepetUrun> sepetiListele(int sepetId) throws SQLException {
         List<SepetUrun> urunler = new ArrayList<>();
         String sql = """
@@ -283,7 +281,7 @@ public class SepetDAO {
         return urunler;
     }
 
-    // ✅ Sepetteki ürünün adedini arttır
+    //  Sepetteki ürünün adedini arttır
     public void sepettenKitapArttir(int sepetId, int kitapId) throws SQLException {
         String sql = "UPDATE sepet_urun SET adet = adet + 1 WHERE sepet_id = ? AND kitap_id = ?";
         try (Connection conn = getConnection();
@@ -294,7 +292,7 @@ public class SepetDAO {
         }
     }
 
-    // ✅ Sepetteki ürünün adedini azalt (1 ise tamamen sil)
+    //  Sepetteki ürünün adedini azalt (1 ise tamamen sil)
     public void sepettenKitapAzalt(int sepetId, int kitapId) throws SQLException {
         String selectSql = "SELECT adet FROM sepet_urun WHERE sepet_id = ? AND kitap_id = ?";
         String updateSql = "UPDATE sepet_urun SET adet = adet - 1 WHERE sepet_id = ? AND kitap_id = ?";

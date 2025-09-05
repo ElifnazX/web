@@ -39,7 +39,7 @@ public class SepetEkleServlet extends HttpServlet {
             }
             sepetDAO.sepeteEkle(sepetId, kitapId);
 
-            response.sendRedirect("sepet");
+            response.sendRedirect("kitaplar");
         } catch (SQLException e) {
             e.printStackTrace();
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Sepete eklerken hata oluştu.");

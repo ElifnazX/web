@@ -18,19 +18,15 @@ public class SepetServlet extends HttpServlet {
     public void init() {
         sepetDAO = new SepetDAO();
     }
-
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("kullaniciId") == null) {
             response.sendRedirect("login.jsp");
             return;
         }
-
         int sepetId = (Integer) session.getAttribute("sepetId");
-
         try {
             List<SepetUrun> urunler = sepetDAO.sepetiListele(sepetId);
             request.setAttribute("urunler", urunler);

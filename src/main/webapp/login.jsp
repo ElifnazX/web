@@ -104,6 +104,7 @@
     </div>
 </div>
 
+
 <!-- SAYFA İÇERİĞİ -->
 <div class="content">
     <div class="login-container">
@@ -113,14 +114,15 @@
             <input type="password" name="sifre" placeholder="Şifre" required />
             <button type="submit">Giriş</button>
         </form>
-
         <c:if test="${not empty hata}">
             <p class="hata">${hata}</p>
         </c:if>
-
         <span class="register-link">Hesabınız yok mu? <a href="register.jsp">Kayıt Ol</a></span>
     </div>
 </div>
-
 </body>
 </html>
+
+
+
+

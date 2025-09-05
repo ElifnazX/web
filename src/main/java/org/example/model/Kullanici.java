@@ -1,5 +1,4 @@
 package org.example.model;
-
 public class Kullanici {
     private int kullaniciId;
     private String ad;
@@ -7,7 +6,6 @@ public class Kullanici {
     private String sifre; // hashlenmiş şifre
     private String adres;
     private String telefon;
-
     public Kullanici() {}
 
     public Kullanici(int kullaniciId, String ad, String email, String sifre, String adres, String telefon) {
@@ -18,7 +16,6 @@ public class Kullanici {
         this.adres = adres;
         this.telefon = telefon;
     }
-
     public int getKullaniciId() { return kullaniciId; }
     public void setKullaniciId(int kullaniciId) { this.kullaniciId = kullaniciId; }
 
@@ -37,3 +34,17 @@ public class Kullanici {
     public String getTelefon() { return telefon; }
     public void setTelefon(String telefon) { this.telefon = telefon; }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
