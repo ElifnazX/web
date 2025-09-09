@@ -119,6 +119,7 @@
     }
     </script>
 </div>
+
 <div id="toast">Kitap sepete eklendi ✅</div>
 
 </body>
