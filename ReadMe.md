@@ -11,6 +11,7 @@ Kullanıcılar kitapları listeleyebilir, arama yapabilir ve sepetlerine ürün 
 - 🛒 Sepete ekleme, çıkarma, adet artırma/azaltma
 - 💰 Sepet toplam fiyatını görüntüleme
 - 🎨 Modern ve responsive arayüz
+- 💳 iyzico ile ödeme entegrasyonu
 
 ---
 
@@ -21,7 +22,7 @@ Kullanıcılar kitapları listeleyebilir, arama yapabilir ve sepetlerine ürün 
 - **DAO - MVC Mimarisi**
 - **Tomcat 11**
 - **JDBC & MySQL**
-- **HTML, CSS, Bootstrap (UI için)**
+- **JSP, CSS**
 
 ---
 
