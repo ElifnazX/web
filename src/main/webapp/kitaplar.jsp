@@ -8,6 +8,8 @@
     Integer uid = (sess == null) ? null : (Integer) sess.getAttribute("kullaniciId"); // düzeltildi
     List<Kitap> kitaplar = (List<Kitap>) request.getAttribute("kitaplar");
 %>
+
+
 <!DOCTYPE html>
 <html>
 <head>
